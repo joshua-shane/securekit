@@ -46,6 +46,27 @@ export function createProject(name, extraArgs = []) {
   return { root: dir, target };
 }
 
+/**
+ * A copy of examples/bad-project with an .env file added.
+ *
+ * sk-env-committed must fire when an env file sits in the tree, but the
+ * repository cannot carry that fixture: .gitignore excludes .env precisely so it
+ * can never be committed, so the file existed only in a developer's dirty
+ * working tree — the coverage test passed locally and failed in every clean
+ * checkout. Assembling it here makes rule reachability provable anywhere, and
+ * the values are non-format-exact placeholders.
+ */
+export function badProjectWithEnv() {
+  const dir = mkTmp("securekit-bad-");
+  fs.cpSync(path.join(ROOT, "examples", "bad-project"), dir, { recursive: true });
+  fs.writeFileSync(
+    path.join(dir, ".env"),
+    "API_KEY=placeholder-not-a-real-value\nSESSION_SECRET=placeholder-not-a-real-value\n",
+    "utf8"
+  );
+  return dir;
+}
+
 export function readIfExists(p) {
   try {
     return fs.readFileSync(p, "utf8");

@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { AUDIT_RULES } from "../dist/rules.js";
 import { auditProject } from "../dist/audit/engine.js";
-import { cli, cleanupTmps, createProject } from "./helpers.mjs";
+import { cli, cleanupTmps, createProject, badProjectWithEnv } from "./helpers.mjs";
 
 after(cleanupTmps);
 
@@ -23,8 +23,8 @@ test("audit flags the bad fixture and exits 1 via the CLI", () => {
   assert.match(r.stdout, /findings/, "human table must print a summary");
 });
 
-test("PER-RULE COVERAGE: every audit rule fires at least once on examples/bad-project", () => {
-  const result = auditProject(BAD);
+test("PER-RULE COVERAGE: every audit rule fires at least once on the bad fixture", () => {
+  const result = auditProject(badProjectWithEnv());
   const seen = new Set(result.findings.map((f) => f.id));
   const missing = AUDIT_RULES.map((r) => r.id).filter((id) => !seen.has(id));
   assert.deepEqual(missing, [], `rules that can never fire: ${missing.join(", ")}`);
@@ -46,7 +46,7 @@ test("every finding carries a valid relative location and full metadata", () => 
 });
 
 test("findings quote the offending line but never env-file values", () => {
-  const result = auditProject(BAD);
+  const result = auditProject(badProjectWithEnv());
   const envFindings = result.findings.filter((f) => f.file === ".env");
   assert.ok(envFindings.length > 0, "sk-env-committed must fire");
   for (const f of envFindings) {
