@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+# .env holds real secrets; only .env.example is tracked.
+.env
+.env.local
+*.log

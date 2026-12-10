@@ -1,0 +1,27 @@
+{
+  "name": "svc",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Service scaffolded by securekit 0.1.0 — secure defaults, verify with npm test and the doctor checks.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/test/security.test.js",
+    "start": "node dist/src/index.js",
+    "audit:security": "npm audit --omit=dev --audit-level=high"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "helmet": "9.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.4"
+  }
+}

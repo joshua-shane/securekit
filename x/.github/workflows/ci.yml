@@ -1,0 +1,36 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install
+        run: npm install
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build
+        run: npm run build
+      - name: Test
+        run: npm run test
+      - name: Dependency audit
+        # Fails on high/critical advisory in runtime deps. Commit a lockfile
+        # so this audit runs against exactly what you ship.
+        run: npm audit --omit=dev --audit-level=high
+      - name: Secret scan
+        # Fails on real-format credentials. Gitleaks ships current formats;
+        # tune .gitleaksignore for intentional fixtures.
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

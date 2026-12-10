@@ -1,0 +1,18 @@
+{
+  "tool": "securekit",
+  "toolVersion": "0.1.0",
+  "templateVersion": "0.1.0",
+  "generatedAt": "2026-12-10T05:54:06.387Z",
+  "options": {
+    "framework": "express",
+    "auth": "session",
+    "db": "none",
+    "include": [
+      "ci",
+      "deps",
+      "secrets"
+    ],
+    "license": "mit",
+    "pm": "npm"
+  }
+}

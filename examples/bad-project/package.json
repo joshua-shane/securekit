@@ -1,0 +1,19 @@
+{
+  "name": "bad-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deliberately insecure example used by securekit's audit tests. Every rule in src/rules.ts must fire on this fixture. DO NOT copy anything from here.",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "eslint": "^9.10.0",
+    "nodemon": "^3.0.0"
+  }
+}

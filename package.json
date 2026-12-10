@@ -1,0 +1,53 @@
+{
+  "name": "securekit",
+  "version": "0.1.0",
+  "description": "Secure-defaults scaffolder for Node/TypeScript services. Generates a hardened starter (headers, validation, auth, logging, CI), then verifies it with doctor and audits existing projects with the same rule set. Zero runtime dependencies.",
+  "type": "module",
+  "bin": {
+    "securekit": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "templates/compat.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node scripts/run-tests.mjs",
+    "test:ci": "npm run build && node scripts/run-tests.mjs",
+    "docs:rules": "node scripts/generate-rules-doc.mjs",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "scaffold",
+    "security",
+    "typescript",
+    "express",
+    "hardening",
+    "secure-defaults",
+    "sarif",
+    "ci",
+    "devsecops",
+    "codegen"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joshua-shane/securekit"
+  },
+  "bugs": {
+    "url": "https://github.com/joshua-shane/securekit/issues"
+  },
+  "homepage": "https://github.com/joshua-shane/securekit#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^24.0.0"
+  }
+}

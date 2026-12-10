@@ -1,0 +1,30 @@
+{
+  "$comment": "Machine-readable template compatibility manifest. Refresh templates/lastVerified and pins whenever the CI template-verify job passes against new versions (see CONTRIBUTING.md). securekit refuses to stay quiet when this file goes stale.",
+  "schemaVersion": 1,
+  "templateVersion": "0.1.0",
+  "lastVerified": "2026-12-10",
+  "warnAfterDays": 90,
+  "verifiedAgainst": {
+    "node": ["20.x", "22.x", "24.x"],
+    "os": ["ubuntu-latest", "windows-latest"]
+  },
+  "frameworks": [
+    {
+      "id": "express",
+      "status": "implemented",
+      "deps": {
+        "express": "5.3.0",
+        "helmet": "9.0.0",
+        "zod": "4.6.7"
+      },
+      "devDeps": {
+        "typescript": "5.9.3",
+        "@types/express": "5.0.6",
+        "@types/node": "24.19.4"
+      }
+    },
+    { "id": "fastify", "status": "roadmap" },
+    { "id": "hono", "status": "roadmap" }
+  ],
+  "notes": "Every runtime dep in the generated project is pinned exactly. The pins above are the versions the template compiled and passed doctor against on the lastVerified date. A stale entry does not mean the template is broken; it means nobody has proven it still works."
+}

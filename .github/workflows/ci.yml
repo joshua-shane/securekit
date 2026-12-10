@@ -1,0 +1,71 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # The tool's own source: typecheck + build + offline test-suite.
+  build-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20.x", "22.x"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build
+        run: npm run build
+      - name: Test
+        # runs scripts/run-tests.mjs (explicit file paths; node --test globs
+        # only expand on Node >= 21, so never "simplify" this to a glob)
+        run: npm test
+      - name: Rules docs regenerate cleanly
+        run: npm run docs:rules
+
+  # A scaffolder's CI must verify its OUTPUT, not just its own source:
+  # generate a real project, install it, build it, run its security tests,
+  # and audit/doctor the result with the tool itself.
+  template-verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20.x", "22.x"]
+        auth: ["session", "jwt", "none"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Build securekit
+        run: npm ci && npm run build
+      - name: Generate project
+        run: node dist/cli.js create verify-svc --dir "${RUNNER_TEMP}/verify-svc" --auth ${{ matrix.auth }}
+      - name: Install generated project
+        working-directory: ${{ runner.temp }}/verify-svc
+        run: npm install --no-audit --no-fund
+      - name: Build generated project
+        working-directory: ${{ runner.temp }}/verify-svc
+        run: npm run build
+      - name: Generated project's own security tests
+        working-directory: ${{ runner.temp }}/verify-svc
+        run: npm test
+      - name: securekit audit on the generated project (must be clean)
+        run: node dist/cli.js audit "${RUNNER_TEMP}/verify-svc"
+      - name: securekit doctor on the generated project
+        run: node dist/cli.js doctor "${RUNNER_TEMP}/verify-svc"
+      - name: Audit the bad fixture (must FIND problems)
+        run: |
+          if node dist/cli.js audit examples/bad-project; then
+            echo "audit on examples/bad-project exited 0 — rules silently stopped firing"; exit 1
+          fi

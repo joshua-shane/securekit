@@ -1,0 +1,23 @@
+# Dependencies and build output: reproducible from package-lock.json + src/,
+# so keeping them out of git avoids stale binaries drifting from source.
+node_modules/
+dist/
+coverage/
+
+# Secrets must never be committed, not even in a scaffolder's own repo.
+# Only .env.example (placeholders) is tracked.
+.env
+.env.local
+*.log
+
+# Tooling caches and generated reports/scans (SARIF, audit output, temp dirs
+# from test runs): they describe a point in time and belong in CI artifacts,
+# not in version control.
+.cache/
+*.sarif
+reports/
+test-tmp/
+
+# docs/RULES.md is generated from src/rules.ts by `npm run docs:rules`;
+# the registry is the source of truth, so the render stays out of git.
+docs/
